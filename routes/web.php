@@ -128,3 +128,7 @@ Route::get('/delete-oder/{oder_id}',             'App\Http\Controllers\OderContr
 // ---- USER: Lịch sử & hủy đơn ----
 Route::get('/lich-su-dat-hang',                  'App\Http\Controllers\OderController@detail_oder');
 Route::get('/huy-don-hang/{oder_id}',            'App\Http\Controllers\OderController@user_cancel_oder');
+
+Route::get('/about',                  'App\Http\Controllers\InfoController@about');
+
+Route::get('/health',                  'App\Http\Controllers\InfoController@health');

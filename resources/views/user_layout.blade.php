@@ -136,6 +136,8 @@
                                 <a href="{{URL::to('/gio-hang')}}" class="dropdown-item">Giỏ Hàng</a>
                                 <a href="{{URL::to('/thanh-toan')}}" class="dropdown-item">Thanh Toán</a>
                                 <a href="{{URL::to('/lich-su-dat-hang')}}" class="dropdown-item">Lịch sử đặt hàng</a>
+                                <a href="{{URL::to('/about')}}" class="dropdown-item">About</a>
+                                <a href="{{URL::to('/health')}}" class="dropdown-item">Health</a>
                                 {{-- <a href="testimonial.html" class="dropdown-item">Testimonial</a>
                                 <a href="404.html" class="dropdown-item">Lỗi</a> --}}
                             </div>
@@ -210,6 +212,8 @@
     @yield('contact')
     @yield('detail_oder')
     @yield('thong_bao')
+    @yield('about')
+
 
 
 
