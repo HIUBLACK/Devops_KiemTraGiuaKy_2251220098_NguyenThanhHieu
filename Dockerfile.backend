@@ -1,4 +1,4 @@
-FROM php:8.1-fpm
+FROM php:8.2-fpm
 
 WORKDIR /var/www/html
 
@@ -14,24 +14,33 @@ RUN apt-get update && apt-get install -y \
     unzip \
     git \
     curl \
-    mysql-client \
+    mariadb-client \
     && rm -rf /var/lib/apt/lists/*
 
 RUN docker-php-ext-install pdo pdo_mysql gd
 
+# Copy composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
+# Copy source code
 COPY . .
 
-RUN composer install --optimize-autoloader --no-dev
+# Fix lỗi git ownership
+RUN git config --global --add safe.directory /var/www/html
 
+# Cài thư viện PHP
+RUN composer install --optimize-autoloader --no-dev --no-interaction
+
+# Tạo file env nếu chưa có
+RUN cp .env.example .env || true
+
+# Generate key Laravel
+RUN php artisan key:generate || true
+
+# Quyền thư mục
 RUN mkdir -p storage/logs && \
     chmod -R 775 storage bootstrap/cache && \
     chown -R www-data:www-data /var/www/html
-
-COPY .env.example .env
-
-RUN php artisan key:generate
 
 EXPOSE 9000
 
