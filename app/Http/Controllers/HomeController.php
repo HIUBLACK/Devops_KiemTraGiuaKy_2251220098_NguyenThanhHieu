@@ -13,7 +13,7 @@ use Termwind\Components\Raw;
 class HomeController extends Controller
 {
     public function user(){
-         $all_category_product = DB::table('tbl_category_product')->get();
+        $all_category_product = DB::table('tbl_category_product')->get();
         $all_product = DB::table('tbl_product')->get();
         $manager_category_product = view('pages.home')->with('all_category_product', $all_category_product)->with('all_product', $all_product);
         // $manager_product = view('pages.product')->with('all_product', $all_product);
